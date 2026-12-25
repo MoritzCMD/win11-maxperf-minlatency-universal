@@ -1,8 +1,9 @@
 # Phase 6 — Universelle Gaming- & Benchmark-Checkliste
 
 ## 1. GPU-Treiber (Pro-Spiel-Profil)
-- **NVIDIA (App / Control Panel):**
-  - *Power Management Mode:* `Prefer maximum performance`
+- **NVIDIA (App / Control Panel / Profile Inspector):**
+  - Fertige Vorlage: [`02_Performance/NVIDIA/Universal_MaxPerf_MinLatency.nip`](../Win11-Setup-Universal/02_Performance/NVIDIA/Universal_MaxPerf_MinLatency.nip) (+ [Anleitung](../Win11-Setup-Universal/02_Performance/NVIDIA/README.md))
+  - *Power Management Mode:* `Prefer maximum performance` (**pro Spiel**, damit Desktop-Idle sparsam bleibt!)
   - *Shader Cache Size:* `10 GB` oder `Unlimited`
   - *Texture Filtering – Quality:* `High Performance`
   - *Low Latency Mode:* Auf `Default`/`Off` lassen, wenn das Spiel **NVIDIA Reflex** direkt unterstützt!
