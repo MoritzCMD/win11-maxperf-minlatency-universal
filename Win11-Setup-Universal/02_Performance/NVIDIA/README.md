@@ -18,8 +18,9 @@ nvidiaProfileInspector.exe -silentImport ".\Universal_MaxPerf_MinLatency.nip"
 - **Low Latency:** `On` (`Pre-Rendered Frames = 1`; wird von In-Game **NVIDIA Reflex** automatisch übersteuert!)
 - **Threaded Optimization:** `On` · **CUDA Force P2:** `Off` · **CUDA Sysmem Fallback:** `No Sysmem Fallback` · **Ansel:** `Off`
 
-## Tipp: `Power Management = Prefer maximum performance` nur pro Spiel!
+## Tipp: `Power Management` & `rBAR - Feature` pro Spiel!
 Im **Base Profile** ist *Prefer maximum performance* bewusst **nicht** gesetzt, damit die GPU im Desktop-Idle sparsam & kühl heruntertaktet. Setze es gezielt im Profil deines jeweiligen Hauptspiels (z. B. `Battlefield 6`, `CS2`, `Valorant`)!
+Für Spiele, deren Treiberprofil **Resizable BAR** nicht standardmäßig aktiviert (z. B. einzelne Titel oder neue Releases), kannst du im jeweiligen Spielprofil zusätzlich **`rBAR - Feature` (`SettingID 983226 = 1`)** setzen und anschließend per Benchmark prüfen, ob Avg-FPS / 1%-Lows steigen.
 
 ## Bewusst NICHT übernommen (aus Referenzprofilen wie `FR33THYFR33THY/Ultimate`)
 - Keine hardcodierte fremde **`Preferred OpenGL GPU`**-ID (z. B. RTX-4090-ID `268410DE` auf anderen Karten!)
