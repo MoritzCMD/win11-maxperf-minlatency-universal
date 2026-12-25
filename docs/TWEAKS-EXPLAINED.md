@@ -19,6 +19,7 @@ Jeder Eingriff in [`Optimize.ps1`](../Win11-Setup-Universal/02_Performance/Optim
 | **`OverlayTestMode` (MPO aus)** | `5` *(nur per `-DisableMPO` / Mixed-Hz)* | Verhindert Ruckler/Blackscreens/Flicker bei **gemischten Bildwiederholraten** (z. B. 144 + 240 Hz) | Gering |
 | **MSI Mode (`MSISupported=1`)** | `1` auf PCI GPU, NIC, NVMe, SATA, USB-xHCI | Message Signaled Interrupts statt langsamer Line-IRQs → niedrigere DPC-Latenz | Gering |
 | **`DevicePriority`** | `3` (High) auf GPU, NIC, NVMe, SATA | Schnelleres IRQ-Scheduling für kritische Geräte *(NIC/USB bei Audio-Knacksern prüfen)* | Gering |
+| **Interrupt-Affinität *(manuell / pro CPU)*** | `DevicePolicy=4` + `AssignmentSetOverride` | Isoliert GPU, USB-HID, USB-Audio & NIC-RSS von **Core 0** (OS/Game-Main-Thread) — immer individuell nach Kernzahl & USB-Topologie setzen! | Gering (Neustart nötig) |
 | **USB/HID/NIC PowerSave aus** | `MSPower_DeviceEnable=False`, `PnPCapabilities=24` | Verhindert Aufwachlatenz & Polling-Jitter bei Maus, Tastatur, Audio, LAN | Keins (+Minimalstrom) |
 | **NIC Low-Latency Properties** | `*EEE`, `*FlowControl`, `*InterruptModeration`, `ITR`, `*LsoV2*` → `0` *(nur falls Treiber sie anbietet)* | Kein Packet-Coalescing, sofortige Zustellung von Game-Paketen | Gering (evtl. minimal mehr CPU bei 10 Gbps) |
 | **TCP / RSC** | `TcpAckFrequency=1`, `TCPNoDelay=1`, `TcpDelAckTicks=0`, `RSC=disabled` | Kein Nagle-/Delayed-ACK-Lag auf TCP-Verbindungen | Keins |
